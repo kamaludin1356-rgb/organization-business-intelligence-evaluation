@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="Form Evaluasi - Organization Business Intelligence Dashboard" />
+  <title>Form Evaluasi · Organization Business Intelligence Dashboard</title>
+
+  <!-- Preconnect Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================ -->
+  <!-- BACKGROUND AMBIENT GLOW      -->
+  <!-- ============================ -->
+  <div class="bg-ambient" aria-hidden="true">
+    <span class="bg-blob bg-blob--blue"></span>
+    <span class="bg-blob bg-blob--teal"></span>
+  </div>
+
+  <!-- ============================ -->
+  <!-- HEADER                       -->
+  <!-- ============================ -->
+  <header class="app-header" role="banner">
+    <div class="container">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <i data-lucide="bar-chart-3"></i>
+        </div>
+        <div class="brand__meta">
+          <span class="brand__tag">Organization BI</span>
+          <h1 class="brand__title">Form Evaluasi</h1>
+          <p class="brand__subtitle">Organization Business Intelligence Dashboard</p>
+        </div>
+      </div>
+
+      <p class="brand__description">
+        Terima kasih telah mencoba <strong>Organization Business Intelligence Dashboard</strong>.
+        Mohon berikan penilaian berdasarkan pengalaman Anda selama menggunakan dashboard.
+        Masukan yang diberikan akan digunakan sebagai bahan evaluasi dan pengembangan sistem.
+      </p>
+
+      <div class="header__progress">
+        <div class="progress__bar"><span id="progressFill" class="progress__fill"></span></div>
+        <span class="progress__label"><strong id="progressCount">0</strong>/8 aspek dinilai</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ -->
+  <!-- MAIN FORM                    -->
+  <!-- ============================ -->
+  <main class="container" role="main">
+    <form id="evaluasiForm" class="form" novalidate>
+
+      <!-- ========================== -->
+      <!-- INFORMASI RESPONDEN        -->
+      <!-- ========================== -->
+      <section class="card card--responden fade-in" aria-labelledby="respondenTitle">
+        <div class="card__head">
+          <div class="card__icon card__icon--primary" aria-hidden="true">
+            <i data-lucide="user"></i>
+          </div>
+          <div>
+            <h2 id="respondenTitle" class="card__title">Informasi Responden</h2>
+            <p class="card__hint">Opsional — boleh dikosongkan</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="nama" class="field__label">Nama Lengkap</label>
+            <div class="field__control">
+              <i data-lucide="user-circle" class="field__icon" aria-hidden="true"></i>
+              <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" autocomplete="name" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="status" class="field__label">Status Responden</label>
+            <div class="field__control">
+              <i data-lucide="briefcase" class="field__icon" aria-hidden="true"></i>
+              <select id="status" name="status">
+                <option value="" disabled selected>Pilih status Anda</option>
+                <option value="Mahasiswa">Mahasiswa</option>
+                <option value="Dosen">Dosen</option>
+                <option value="Peneliti">Peneliti</option>
+                <option value="Profesional">Profesional</option>
+                <option value="Masyarakat Umum">Masyarakat Umum</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <i data-lucide="chevron-down" class="field__chevron" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================== -->
+      <!-- PENILAIAN                  -->
+      <!-- ========================== -->
+      <section class="section-title" aria-labelledby="penilaianTitle">
+        <h2 id="penilaianTitle"><span class="section-title__bar"></span>Penilaian Aspek Dashboard</h2>
+        <p>Beri penilaian dari 1 (sangat kurang) hingga 5 (sangat baik) untuk setiap aspek di bawah ini.</p>
+      </section>
+
+      <div class="rating-grid" id="ratingGrid">
+        <!-- Rating cards akan di-render oleh script.js agar mudah dikembangkan -->
+      </div>
+
+      <!-- ========================== -->
+      <!-- MASUKAN                    -->
+      <!-- ========================== -->
+      <section class="section-title" aria-labelledby="masukanTitle">
+        <h2 id="masukanTitle"><span class="section-title__bar"></span>Masukan &amp; Saran</h2>
+        <p>Sampaikan pendapat Anda secara terbuka. Jawaban bebas dan tidak terbatas.</p>
+      </section>
+
+      <section class="card card--masukan fade-in" aria-labelledby="masukanTitle">
+        <div class="grid-2 grid-2--stack">
+          <div class="field">
+            <label for="suka" class="field__label">
+              <i data-lucide="thumbs-up" class="field__label-icon" aria-hidden="true"></i>
+              Hal apa yang paling Anda sukai dari dashboard ini?
+            </label>
+            <textarea id="suka" name="suka" rows="4" placeholder="Tulis hal yang menurut Anda paling menarik atau berguna..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="saran" class="field__label">
+              <i data-lucide="message-square-warning" class="field__label-icon" aria-hidden="true"></i>
+              Menurut Anda apa yang masih perlu diperbaiki?
+            </label>
+            <textarea id="saran" name="saran" rows="4" placeholder="Sampaikan saran perbaikan atau fitur tambahan..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================== -->
+      <!-- SUBMIT BUTTON              -->
+      <!-- ========================== -->
+      <div class="form__actions fade-in">
+        <button type="submit" id="submitBtn" class="btn btn--accent btn--lg btn--ripple" aria-label="Kirim Penilaian">
+          <span class="btn__label">
+            <i data-lucide="send"></i>
+            Kirim Penilaian
+          </span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+        <p class="form__note">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          Data dikirim aman ke Google Spreadsheet untuk keperluan evaluasi.
+        </p>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- ============================ -->
+  <!-- FOOTER                       -->
+  <!-- ============================ -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <span>&copy; <span id="year"></span> Organization Business Intelligence Dashboard</span>
+        <span class="footer__dot" aria-hidden="true">•</span>
+        <span>Form Evaluasi v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ -->
+  <!-- SUCCESS MODAL                -->
+  <!-- ============================ -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="document">
+      <button class="modal__close" type="button" data-close-modal aria-label="Tutup">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal__icon" aria-hidden="true">
+        <i data-lucide="check"></i>
+      </div>
+
+      <h2 id="modalTitle" class="modal__title">Terima Kasih!</h2>
+      <p class="modal__text">
+        Penilaian Anda berhasil dikirim.<br />
+        Terima kasih atas waktu dan masukan yang telah diberikan.
+      </p>
+
+      <button class="btn btn--accent btn--lg" type="button" data-close-modal>
+        <i data-lucide="check-circle-2"></i>
+        Selesai
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
